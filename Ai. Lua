@@ -1,0 +1,24 @@
+-- База запрещенных слов (добавь свои варианты)
+local BadWords = {"мат1", "мат2", "мат3"} 
+
+-- Логика обработки
+local function getAIResponse(userText)
+    local text = string.lower(userText)
+    
+    -- Проверка на маты
+    for _, word in pairs(BadWords) do
+        if string.find(text, word) then
+            return "Пожалуйста, общайся вежливее. Я здесь, чтобы помогать, а не слушать грубости!"
+        end
+    end
+    
+    -- Обычные ответы
+    if text == "привет" then
+        return "Привет друг! Я твой ИИ помощник RussNpc.ai. Спрашивай что угодно!"
+    elseif text == "как дела" then
+        return "У меня всё супер! Готов помогать тебе в игре."
+    else
+        return "Интересный вопрос! Я пока не знаю ответа, но обязательно выучу."
+    end
+end
+
